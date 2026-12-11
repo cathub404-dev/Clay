@@ -1,0 +1,2 @@
+/data/data/com.termux/files/usr/bin/llvm-ar qc libwoodmetal.a CMakeFiles/woodmetal.dir/src/core/device.cpp.o CMakeFiles/woodmetal.dir/src/memory/buffer.cpp.o CMakeFiles/woodmetal.dir/src/memory/texture.cpp.o CMakeFiles/woodmetal.dir/src/shaders/shader.cpp.o CMakeFiles/woodmetal.dir/src/commands/pipeline.cpp.o CMakeFiles/woodmetal.dir/src/commands/command.cpp.o
+/data/data/com.termux/files/usr/bin/llvm-ranlib libwoodmetal.a

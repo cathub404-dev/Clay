@@ -1,0 +1,1 @@
+/data/data/com.termux/files/usr/bin/c++ -O2 -g -DNDEBUG -Xlinker --dependency-file=CMakeFiles/woodmetal_test.dir/link.d CMakeFiles/woodmetal_test.dir/tests/main.cpp.o -o woodmetal_test  libwoodmetal.a

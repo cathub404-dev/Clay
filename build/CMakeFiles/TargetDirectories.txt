@@ -1,0 +1,4 @@
+/data/data/com.termux/files/home/WoodMetal/build/CMakeFiles/woodmetal.dir
+/data/data/com.termux/files/home/WoodMetal/build/CMakeFiles/woodmetal_test.dir
+/data/data/com.termux/files/home/WoodMetal/build/CMakeFiles/edit_cache.dir
+/data/data/com.termux/files/home/WoodMetal/build/CMakeFiles/rebuild_cache.dir
