@@ -1,107 +1,81 @@
+/*
+ * Copyright (c) 2026 cathub404-dev
+ * WoodMetal Graphics Engine
+ * All rights reserved.
+ * This is my first project on GitHub.
+ */
+
 #pragma once
 
+// Main WoodMetal graphics API
 #include "woodmetal/gpu.h"
+
 #include <string>
 #include <vector>
 
 namespace WoodMetal {
 
+// Represents a WoodMetal graphics instance
 class Instance {
 public:
-    bool create();
+// Initializes the WoodMetal engine
+bool create();
 };
 
+// Stores information about the physical GPU
 class PhysicalDevice {
 public:
-    std::string name;
-    std::string vendor;
-    std::string graphicsAPI;
+// GPU device name
+std::string name;
+
+// GPU manufacturer
+std::string vendor;
+
+// Graphics API used by the device
+std::string graphicsAPI;
+
 };
 
+// Forward declaration of the logical graphics device
 class Device;
 
+// Manages GPU data buffers
 class Buffer {
 public:
-    bool create(Device& device, const float* vertices, int count);
-    int vertexCount() const;
-    bool valid() const;
+// Creates a vertex buffer on the GPU
+bool create(Device& device, const float* vertices, int count);
+
+// Returns the number of vertices stored
+int vertexCount() const;
+
+// Checks whether the buffer was successfully created
+bool valid() const;
 
 private:
-    int count = 0;
-    bool created = false;
+// Number of vertices stored in the buffer
+int count = 0;
+
+// Indicates whether the buffer has been created
+bool created = false;
+
 };
 
+// Manages shader modules
 class ShaderModule {
 public:
-    bool create(const char* source);
-    bool valid() const;
+// Receives and processes the shader source code
+bool create(const char* source);
+
+// Checks whether the shader was successfully compiled
+bool valid() const;
 
 private:
-    std::string code;
-    bool compiled = false;
+// Shader source code
+std::string code;
+
+// Indicates whether shader compilation succeeded
+bool compiled = false;
+
 };
 
-class GraphicsPipeline {
-public:
-    bool create(const ShaderModule& vertex,
-                const ShaderModule& fragment);
-    bool valid() const;
-
-private:
-    bool created = false;
-};
-
-enum class CommandType {
-    BindPipeline,
-    BindVertexBuffer,
-    Draw
-};
-
-struct RecordedCommand {
-    CommandType type;
-    GraphicsPipeline* pipeline = nullptr;
-    Buffer* buffer = nullptr;
-    int count = 0;
-};
-
-class CommandBuffer {
-public:
-    bool begin();
-    void bindPipeline(GraphicsPipeline& pipeline);
-    void bindVertexBuffer(Buffer& buffer);
-    void draw(int vertexCount);
-    bool end();
-
-private:
-    friend class Queue;
-    std::vector<RecordedCommand> commands;
-    bool recording = false;
-    bool executable = false;
-};
-
-class Device {
-public:
-    bool create();
-    void destroy();
-
-    PhysicalDevice getPhysicalDevice();
-    bool uploadBuffer(const float* vertices, int count);
-    bool draw(int count);
-
-private:
-    friend class Queue;
-    GPU gpu;
-    bool initialized = false;
-};
-
-class Queue {
-public:
-    explicit Queue(Device* device);
-    bool submit(CommandBuffer& commands);
-    void waitIdle();
-
-private:
-    Device* device;
-};
-
-}
+} // namespace WoodMetal
