@@ -1,0 +1,6 @@
+*.so
+*.o
+*.a
+*.log
+build/
+gpu_backend/build/
