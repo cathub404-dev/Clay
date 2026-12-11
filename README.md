@@ -10,6 +10,7 @@ Hardware
 - Graphics API: OpenGL ES 3.2
 - Architecture: ARMv7 (32-bit)
 - Graphics interface: EGL
+- Android: 10
 
 Development Status
 
