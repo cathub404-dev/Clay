@@ -1,4 +1,4 @@
-WoodMetal
+Clay
 
 OpenGL ES Graphics Backend
 
